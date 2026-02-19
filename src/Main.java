@@ -18,7 +18,7 @@ public class Main {
 
         @Override
         public String toString() {
-            return "Товар [артикул = "+this.id+", название = "+this.name+" цена = "+this.price+" категория = "+this.category+"]";
+            return "Товар [артикул = "+this.id+", название = "+this.name+", цена = "+this.price+", категория = "+this.category+"]";
         }
         @Override
         public boolean equals(Object o) {
@@ -29,13 +29,17 @@ public class Main {
                 return false;
             }
             Product product = (Product) o;
-
-            return this.id == product.id && Objects.equals(this.category, product.category);
+            return id == product.id &&
+                    price == product.price &&
+                    Objects.equals(name, product.name) &&
+                    Objects.equals(category, product.category);
+            //  return this.id == product.id && Objects.equals(this.category, product.category);
         }
     }
     public static class Order{
         String customer;
         Product[] basket;
+
         public Order(String customer, Product[] basket) {
             this.customer = customer;
             this.basket = basket;
@@ -48,64 +52,34 @@ public class Main {
         public boolean equals(Object o) {
             if (this == o) return true;
             if (o == null || getClass() != o.getClass()) return false;
-
             Order order = (Order) o;
-
-            // сравниваем customer
-            if (!Objects.equals(this.customer, order.customer)) return false;
-
-            // сравниваем корзины послойно через equals() у Product с проверкой на null
-            if (this.basket == null && order.basket == null) return true;
-            if (this.basket == null || order.basket == null) return false;
-            if (this.basket.length != order.basket.length) return false;
-
-            for (int i = 0; i < this.basket.length; i++) {
-                Product p1 = this.basket[i];
-                Product p2 = order.basket[i];
-                // безопасное сравнение с проверкой null
-                if (p1 == null) {
-                    if (p2 != null) return false;
-                } else {
-                    if (!p1.equals(p2)) return false;
-                }
-            }
-
-            return true;
+            return Objects.equals(customer, order.customer) &&
+                    Arrays.equals(basket, order.basket);
         }
 
     }
     public static void main(String[] args) {
-        Product p1 = new Product(1, "Молоко", 100, "Молочная продукция");
-        Product p2 = new Product(1, "Молоко 3%", 210, "Молочная продукция");
-        Product p3 = new Product(2, "Хлеб", 50, "Выпечка");
-        Product p4 = new Product(3, "Молоко кокосовое", 120, "Напитки");
+        System.out.println("класс Product");
+        Product p1 = new Product(1, "Яблоко", 100, "Фрукт");
+        Product p2 = new Product(2, "Молоко", 50, "Напиток");
+        Product p3 = new Product(1, "Яблоко", 100, "Фрукт");
 
         System.out.println(p1);
         System.out.println(p2);
         System.out.println(p3);
-        System.out.println(p4);
+        System.out.println("сравниваем 1 и 3 (должно быть true): " + p1.equals(p3));
+        System.out.println("сравниваем 1 и 2 (должно быть false): " + p1.equals(p2));
+        System.out.println();
 
-        System.out.println("Сравнение 1-ого и 2-ого: " + p1.equals(p2)); // true
-        System.out.println("Сравнение 1-ого и 3-ого: " + p1.equals(p3)); // false
-        System.out.println("Сравнение 2-ого и 4-ого: " + p1.equals(p4)); // false
+        System.out.println("класс Order");
+        Order o1 = new Order("Алиса", new Product[]{p1, p2});
+        Order o2 = new Order("Алиса", new Product[]{p3, p2});
+        Order o3 = new Order("Витя", new Product[]{p1});
 
-        Product[] basket1 = {p1, p3};
-        Product[] basket2 = {p2, p3};
-        Product[] basket3 = {p1, p4};
-        Product[] basket4 = {p1, p3};
-
-        Order order1 = new Order("Иванов", basket1);
-        Order order2 = new Order("Иванов", basket2);
-        Order order3 = new Order("Петров", basket3);
-        Order order4 = new Order("Иванов", basket4);
-
-        System.out.println(order1);
-        System.out.println(order2);
-        System.out.println(order3);
-        System.out.println(order4);
-
-        System.out.println("order1.equals(order2): " + order1.equals(order2));
-        System.out.println("order1.equals(order3): " + order1.equals(order3));
-        System.out.println("order1.equals(order4): " + order1.equals(order4));
+        System.out.println(o1);
+        System.out.println(o2);
+        System.out.println(o3);
+        System.out.println("сравниваем 1 и 2 (должно быть true, т.к. 1==3): " + o1.equals(o2));
+        System.out.println("сравниваем 1 и 3 (должно быть false): " + o1.equals(o3));
     }
 }
