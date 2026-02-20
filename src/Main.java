@@ -1,4 +1,3 @@
-import java.lang.reflect.Array;
 import java.util.Arrays;
 import java.util.Objects;
 
@@ -18,8 +17,10 @@ public class Main {
 
         @Override
         public String toString() {
-            return "Товар [артикул = "+this.id+", название = "+this.name+", цена = "+this.price+", категория = "+this.category+"]";
+            return "Товар[артикул=" + this.id + ", название=" + this.name +
+                    ", цена=" + this.price + ", категория=" + this.category + "]";
         }
+
         @Override
         public boolean equals(Object o) {
             if (this == o) {
@@ -29,13 +30,10 @@ public class Main {
                 return false;
             }
             Product product = (Product) o;
-            return id == product.id &&
-                    price == product.price &&
-                    Objects.equals(name, product.name) &&
-                    Objects.equals(category, product.category);
-            //  return this.id == product.id && Objects.equals(this.category, product.category);
+            return id == product.id && Objects.equals(category, product.category);
         }
     }
+
     public static class Order{
         String customer;
         Product[] basket;
@@ -44,10 +42,12 @@ public class Main {
             this.customer = customer;
             this.basket = basket;
         }
+
         @Override
         public String toString() {
-            return "Order { customer = " + customer + ", basket = " + Arrays.toString(basket) + " }";
+            return "Order[customer=" + customer + ", basket=" + Arrays.toString(basket) + "]";
         }
+
         @Override
         public boolean equals(Object o) {
             if (this == o) return true;
@@ -56,18 +56,19 @@ public class Main {
             return Objects.equals(customer, order.customer) &&
                     Arrays.equals(basket, order.basket);
         }
-
     }
+
     public static void main(String[] args) {
         System.out.println("класс Product");
         Product p1 = new Product(1, "Яблоко", 100, "Фрукт");
         Product p2 = new Product(2, "Молоко", 50, "Напиток");
-        Product p3 = new Product(1, "Яблоко", 100, "Фрукт");
+        Product p3 = new Product(1, "Яблоко", 200, "Фрукт");
 
         System.out.println(p1);
         System.out.println(p2);
         System.out.println(p3);
-        System.out.println("сравниваем 1 и 3 (должно быть true): " + p1.equals(p3));
+
+        System.out.println("сравниваем 1 и 3 (должно быть true, т.к. id=1 и category=Фрукт): " + p1.equals(p3));
         System.out.println("сравниваем 1 и 2 (должно быть false): " + p1.equals(p2));
         System.out.println();
 
@@ -79,7 +80,8 @@ public class Main {
         System.out.println(o1);
         System.out.println(o2);
         System.out.println(o3);
-        System.out.println("сравниваем 1 и 2 (должно быть true, т.к. 1==3): " + o1.equals(o2));
+
+        System.out.println("сравниваем 1 и 2 (должно быть true): " + o1.equals(o2));
         System.out.println("сравниваем 1 и 3 (должно быть false): " + o1.equals(o3));
     }
 }
